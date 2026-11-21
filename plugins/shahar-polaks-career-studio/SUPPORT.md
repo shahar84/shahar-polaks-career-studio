@@ -24,19 +24,23 @@ Describe the smallest example that reproduces the issue. For a wording problem, 
 
 ### I have only a CV, without a job description
 
-For a review, Career Studio can improve clarity now. For a tailored CV, it will ask for the specific posting or job description. If you do not have a vacancy yet, name the role you want and build a role-focused baseline, then tailor it when you find a posting.
+You can build a complete CV without a job description. Name the role you want, or start from your existing experience if your direction is still open. Career Studio asks only the useful unanswered questions and prepares the CV. You can tailor it to a specific posting later if you choose.
 
 ### I do not have a CV yet
 
-Start with the job you want and a few notes about your experience. Career Studio asks one or two relevant questions at a time and uses the answers to build the CV. You do not need to prepare a document or complete a long questionnaire first.
+Start with a job, a target role, or a few notes about your experience. Career Studio asks one or two relevant questions at a time and uses the answers to build the CV. You do not need a specific vacancy, a prepared document, or a long questionnaire first.
 
 ### Why is it asking about my experience before writing?
 
-The questions connect your actual work to the job's requirements. They may clarify what you personally owned, how you used a technology, the scope of a project, or what changed because of your work. If you have no measured result, say so; concrete responsibilities and outcomes can still be useful. When enough material exists, it drafts. You can also ask it to proceed with the facts already provided.
+The questions identify the evidence that matters for your chosen job, direction, or current background. They may clarify what you personally owned, how you used a technology, the scope of a project, or what changed because of your work. If you have no measured result, say so; concrete responsibilities and outcomes can still be useful. When enough material exists, it drafts. You can also ask it to proceed with the facts already provided.
+
+### Can I answer by choosing from options?
+
+When a missing preference or direction can be captured with a few clear choices, Career Studio prefers native question components if your host supports them. You can also answer in your own words. It avoids asking again about facts you already supplied and keeps experience stories open when an example is needed. When components are unavailable, the same short questions work in plain text.
 
 ### Can we speak Hebrew while preparing an English CV?
 
-Yes. Questions and explanations follow your conversation language, while the entire CV defaults to English. A Hebrew source CV or job posting does not change that default. Ask explicitly if you want the finished CV in another language.
+Yes. Questions and explanations follow your conversation language, while the entire CV defaults to English. A Hebrew source CV or job posting does not change that default. If a posting asks for a different submission language, Career Studio can point that out separately; it changes your CV language only when you request it.
 
 ### My document cannot be read reliably
 

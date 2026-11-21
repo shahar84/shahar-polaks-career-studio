@@ -2,15 +2,15 @@
 
 **AI CV & Interview Coach**
 
-Build an English CV tailored to a specific job through focused questions about your real experience. Career Studio reads the vacancy, identifies the evidence that matters, asks about the missing details, and turns your answers into the CV. Discuss in Hebrew or English; the finished CV defaults to English.
+Build an English CV through focused questions about your real experience, with or without a specific job. Career Studio uses a posting, your target role, or your existing background to identify the evidence that matters and turn your answers into a complete CV. Discuss in Hebrew or English; the finished CV is in English unless you request another language.
 
-<p dir="rtl"><strong>מתחילים מהמשרה, מגלים את הניסיון הרלוונטי, ובונים קורות חיים באנגלית.</strong><br>אפשר לענות בעברית ולהתחיל גם בלי קורות חיים מוכנים.</p>
+<p dir="rtl"><strong>בונים קורות חיים באנגלית, עם משרה ספציפית או בלעדיה.</strong><br>מתחילים מהמשרה, מהתפקיד הרצוי או מהניסיון הקיים. אפשר לענות בעברית ולהתחיל גם בלי קורות חיים מוכנים. קורות החיים באנגלית, אלא אם תבקשו אחרת.</p>
 
 ## Start with what you have
 
 Choose a task in your own words:
 
-1. **A tailored English CV:** share the job posting and your CV or rough background. The workflow asks the relevant unanswered questions before writing.
+1. **An English CV:** share a job posting if you have one, a target role, or your existing background. The workflow asks the relevant unanswered questions before writing. An existing CV is optional.
 2. **LinkedIn:** paste a headline, About section, or experience. A requested browser review also works when the host and connection support it.
 3. **Interview preparation:** share an introduction, career highlights, or a real story for a behavioral question.
 
@@ -21,6 +21,10 @@ Help me build an English CV for this role. Ask focused questions about the relev
 ```
 
 ```text
+I do not have a specific job yet. Help me prepare a CV from my experience.
+```
+
+```text
 Improve my LinkedIn headline and About section for my target role.
 ```
 
@@ -28,9 +32,9 @@ Improve my LinkedIn headline and About section for my target role.
 Help me answer "Tell me about yourself" in 90 seconds.
 ```
 
-For CV creation, the first result may be a short observation about the vacancy and one or two questions about your relevant experience. Each answer shapes the next question or the resulting CV. Once the evidence is sufficient, the workflow produces the complete English draft without an extra approval step. If the supplied material already covers what matters, it drafts directly. It reuses everything already shared and honors requests for a review, formatting only, or a draft without further questions.
+For CV creation, the first result may be a short observation about the job, direction, or supplied background and one or two questions about your relevant experience. Each answer shapes the next question or the resulting CV. When a bounded choice would help, the workflow prefers native question components with a free-text alternative if your host supports them. It keeps real experience and achievement stories open, and uses plain text when components are unavailable. Once the evidence is sufficient, it produces the complete English draft without an extra approval step. If the supplied material already covers what matters, it drafts directly. It reuses everything already shared and honors requests for a review, formatting only, or a draft without further questions.
 
-An existing CV is optional. If you do not yet have a specific vacancy, start with the role you want; the result is a role-focused baseline that can later be tailored to a posting. Hebrew output remains available when you explicitly request it.
+A specific vacancy is optional. Start with the role you want, or use your confirmed experience to build a general CV if your direction is still open. This produces a complete CV you can use now; tailoring it to a later posting is an optional next step. English remains the default regardless of the conversation or posting language. Request another output language when needed.
 
 The package contains three skills: a short getting-started workflow, CV and LinkedIn optimization, and interview pitches and STAR answers. It adapts to juniors, career switchers, experienced individual contributors, and senior leaders.
 

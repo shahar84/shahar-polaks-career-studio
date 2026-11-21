@@ -57,6 +57,13 @@ the target role and one real experience, not a full career questionnaire. Use
 [career-studio-start](../career-studio-start/SKILL.md) only when the user needs
 help choosing a task.
 
+For a genuinely missing, bounded preference, prefer the host's available question
+component with a free-text alternative; follow the shared
+[question component guidance](../shahar-cv-optimizer/references/question-components.md).
+Keep questions about real experiences and interview practice open. Do not ask a
+duration, language, or target question that the request or existing defaults
+already resolve.
+
 For a review, give up to three concrete improvements and a rewrite. Lead with the
 rewrite when the user mainly wants better wording; give a brief diagnosis first
 when they explicitly request critique. Apply the full diagnostic internally.

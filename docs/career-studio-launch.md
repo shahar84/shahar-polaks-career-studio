@@ -23,18 +23,19 @@ For public directory preparation, review the current submission requirements and
 
 **Short description:** AI CV & Interview Coach
 
-**Core promise:** Build an English CV tailored to the job you want through focused questions about your real experience.
+**Core promise:** Build an English CV through focused questions about your real experience, with or without a specific job.
 
 **Hebrew introduction:**
 
 > יש לכם ניסיון. בואו נספר אותו כמו שצריך.
 >
-> Career Studio של שחר פולק קורא את המשרה שאתם רוצים, שואל את השאלות הנכונות על הניסיון שלכם ובונה קורות חיים מותאמים באנגלית. אפשר לענות בעברית ולהתחיל גם בלי קורות חיים מוכנים.
+> Career Studio של שחר פולק שואל את השאלות הנכונות על הניסיון שלכם ובונה קורות חיים באנגלית. כשיש משרה ספציפית, נתאים אותם אליה. כשאין, נבנה אותם לפי התפקיד הרצוי או הניסיון הקיים. אפשר לענות בעברית ולהתחיל גם בלי קורות חיים מוכנים. קורות החיים באנגלית, אלא אם תבקשו אחרת.
 
 **What makes the product specific:**
 
-- It connects a target role to evidence from the candidate's actual experience.
-- It asks one or two job-specific questions at a time before drafting when important evidence is missing, then writes the CV in English by default.
+- It builds a complete CV for a specific vacancy, a target role, or the candidate's existing background. A posting and an existing CV are optional.
+- It asks one or two relevant questions at a time when important evidence is missing, then writes the CV in English unless the user requests another language.
+- It prefers native question components for useful bounded choices when supported, with a free-text alternative; experience stories remain open when examples are needed.
 - It distinguishes missing evidence, transferable experience, and confirmed experience gaps.
 - It reads bundled templates before producing the requested material and identifies the template used.
 - It generates editable Classic, Crimson, and Warm DOCX files through a shared renderer, with PDF conversion when LibreOffice is available.
@@ -49,11 +50,11 @@ Suggested future route: `/career-studio`. This is a proposed route, not a deploy
 
 **English title:** Shahar Polak Career Studio | AI CV & Interview Coach
 
-**English description:** Improve your CV, LinkedIn profile, and interview answers with Shahar Polak Career Studio. Practical career coaching in English and Hebrew.
+**English description:** Build an English CV with or without a specific job through focused questions about your experience. Improve LinkedIn and prepare interviews with Career Studio.
 
 **Hebrew title:** שחר פולק Career Studio | קורות חיים והכנה לראיונות
 
-**Hebrew description:** שיפור קורות חיים, חידוד פרופיל הלינקדאין והכנה לראיונות עם Career Studio של שחר פולק. מתחילים מהניסיון שלכם, בעברית או באנגלית.
+**Hebrew description:** בונים קורות חיים באנגלית עם Career Studio של שחר פולק, עם משרה ספציפית או בלעדיה. שאלות ממוקדות על הניסיון שלכם, שיפור לינקדאין והכנה לראיונות.
 
 The website implementation should set its canonical URL only after choosing the actual published route. The plugin update itself does not publish this metadata to a website.
 
@@ -64,6 +65,7 @@ These are intent-based content ideas. No search-volume, ranking, competition, or
 | Task | English phrase ideas | Hebrew phrase ideas |
 | --- | --- | --- |
 | CV review | AI resume review; CV review; ATS-friendly CV | שיפור קורות חיים; בדיקת קורות חיים עם AI |
+| CV creation | build a CV from experience; English resume builder | הכנת קורות חיים באנגלית; בניית קורות חיים בלי משרה ספציפית |
 | Role tailoring | tailor resume to job description; CV job match | התאמת קורות חיים למשרה |
 | LinkedIn | LinkedIn headline help; LinkedIn About section | שיפור פרופיל לינקדאין; כתיבת אודות בלינקדאין |
 | Interview pitch | tell me about yourself answer; interview pitch | ספר לי על עצמך; פיץ׳ לראיון עבודה |

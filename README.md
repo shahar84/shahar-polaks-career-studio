@@ -4,11 +4,11 @@
   <img src="plugins/shahar-polaks-career-studio/assets/career-studio-icon.png" alt="Career Studio's yellow duck mascot wearing tortoiseshell glasses" width="180" height="180">
 </p>
 
-**Build an English CV tailored to the job you want, through the right questions about your experience.**
+**Build an English CV through the right questions about your experience, with or without a specific job.**
 
-Start with the job posting and whatever background you already have. Career Studio identifies what matters for that vacancy, asks focused questions about your relevant work, and turns your answers into a tailored CV. The conversation can be Hebrew or English; the CV defaults to English. An existing CV is helpful, but you can build one from scratch. LinkedIn improvement and interview preparation are also available.
+Start with a job posting, a target role, or whatever background you already have. Career Studio asks focused questions about your relevant work and turns your answers into a complete CV. With a specific vacancy, it tailors the emphasis to that job; without one, it builds a CV for your chosen direction or existing experience. The conversation can be Hebrew or English; the CV is in English unless you request another language. An existing CV is optional. LinkedIn improvement and interview preparation are also available.
 
-<p dir="rtl"><strong>השאלות הנכונות. הניסיון שלכם. קורות חיים למשרה שאתם רוצים.</strong><br>שלחו תיאור משרה, ענו על שאלות ממוקדות, ונבנה קורות חיים מותאמים באנגלית. אפשר לנהל את כל השיחה בעברית ולהתחיל גם בלי קורות חיים מוכנים.</p>
+<p dir="rtl"><strong>השאלות הנכונות. הניסיון שלכם. קורות חיים עם משרה ספציפית או בלעדיה.</strong><br>מתחילים מהמשרה, מהתפקיד הרצוי או מהניסיון הקיים, ועונים על שאלות ממוקדות. אפשר לנהל את השיחה בעברית ולהתחיל גם בלי קורות חיים מוכנים. קורות החיים באנגלית, אלא אם תבקשו אחרת.</p>
 
 [Start here](#start-with-one-task) · [See an example](#what-a-useful-result-looks-like) · [ChatGPT setup](#set-up-in-chatgpt) · [Claude Code](#install-in-claude-code) · [Codex](#install-in-codex) · [Support](#support)
 
@@ -22,17 +22,21 @@ Use Career Studio for a first professional CV, a career change, an experienced i
 
 Choose a task in your own words. There is no need to complete a questionnaire first.
 
-### 1. Build a CV for a specific job
+### 1. Build a CV with or without a specific job
 
-Share the target job posting and your current CV or rough background. If you have no CV, the conversation builds the relevant evidence with you.
+Share a posting if you have one, or name a target role. If you have not chosen a direction, start from your experience. A current CV or rough background is enough to begin; short questions can also build the material from scratch.
 
 ```text
 Help me build an English CV for this job. Ask me about the relevant experience that is missing from my current CV.
 ```
 
-The workflow reads the vacancy, identifies the most important requirements, and asks one or two useful questions at a time. It uses your answers to select the summary, achievements, technical language, and emphasis for this application. It asks about real contributions and outcomes without inventing numbers, titles, or responsibilities.
+```text
+I do not have a specific job in mind. Help me build a CV from my experience and ask only what will improve it.
+```
 
-When enough evidence is available, it writes the complete CV in English. If everything needed is already supplied, it proceeds directly. With no vacancy yet, it can build a baseline for your target role and tailor it later. Review-only and formatting-only requests stay focused on that task.
+The workflow reads the material, identifies the most useful evidence for the job or direction, and asks one or two focused questions at a time. When a choice about your goals or preferences would help, it prefers tappable options with a free-text answer when your host supports them. Experience and achievement questions stay open when a real example is needed. It uses your answers to select the summary, achievements, technical language, and emphasis without inventing numbers, titles, or responsibilities.
+
+When enough evidence is available, it writes the complete CV in English unless you ask for another language. If everything needed is already supplied, it proceeds directly. A specific posting is optional: a CV for your target role or existing background is a complete result, and you can request job-specific tailoring later. Review-only and formatting-only requests stay focused on that task.
 
 ### 2. LinkedIn profile improvement
 
@@ -62,6 +66,10 @@ Expect a spoken introduction, a useful rehearsal prompt, or a Situation, Task, A
 ```
 
 ```text
+אין לי כרגע משרה ספציפית. תעזור לי להכין קורות חיים מהניסיון שלי, ותשאל רק מה שצריך.
+```
+
+```text
 אני מכוון לתפקיד פיתוח בקאנד. תעזור לי לחדד את הכותרת וה-About בלינקדאין.
 ```
 
@@ -88,6 +96,7 @@ Career Studio is designed to flag details that need confirmation and keep them o
 ## What is included
 
 - **Three skills:** a short getting-started workflow, CV and LinkedIn optimization, and interview pitches and STAR answers.
+- **Flexible CV creation:** build a complete CV for a vacancy, a target role, or your existing background; use choice components for useful questions when supported.
 - **Role-specific analysis:** evidence inventory, job-match review, career narrative, and practical next steps.
 - **Reusable templates:** [CV content and layout guides](plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/templates/template-index.md), LinkedIn profile sections, application strategy, and interview preparation. The workflow selects and reads the relevant template before creating the requested material.
 - **Editable CV files:** a shared renderer creates Classic, Crimson, and Warm DOCX files from supported candidate content, with PDF conversion when LibreOffice is available. Classic is the default; you can request another style directly. The assistant identifies the template it used outside your CV and checks the finished pages. The reference PDFs remain visual examples, never candidate evidence.

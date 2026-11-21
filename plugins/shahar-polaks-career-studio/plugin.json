@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shahar-polaks-career-studio",
-  "version": "0.10.0",
-  "description": "Build English CVs tailored to specific jobs through focused questions about your real experience. Discuss in Hebrew or English.",
+  "version": "0.11.0",
+  "description": "Build English CVs through focused questions about your experience, with or without a specific job. Discuss in Hebrew or English.",
   "homepage": "https://www.shaharpolak.com/",
   "repository": "https://github.com/shahar84/shahar-polaks-career-studio",
   "license": "LicenseRef-Shahar-Polak-Personal-Use-1.0",
@@ -33,7 +33,9 @@
     "mock-interview",
     "english-cv",
     "guided-cv",
-    "job-specific-cv"
+    "job-specific-cv",
+    "role-focused-cv",
+    "general-cv"
   ],
   "author": {
     "name": "Shahar Polak",
@@ -44,7 +46,7 @@
       "interface": {
         "displayName": "Shahar Polak Career Studio",
         "shortDescription": "AI CV & Interview Coach",
-        "longDescription": "Build an English CV tailored to the job you want through a focused conversation about your real experience. Start with the job posting and your current CV, rough notes, or the background you can describe. An existing CV is optional.\n\nCareer Studio identifies the job's most important requirements, asks one or two relevant questions at a time, and uses your answers to shape the summary, achievements, skills, and emphasis. When enough evidence is available, it writes the complete CV. It reuses facts already supplied and keeps missing evidence separate from genuine experience gaps.\n\nQuestions and explanations can be in Hebrew or English. The entire CV defaults to English, even when your conversation or source material is in Hebrew. Request another language when needed.\n\nYou can also review an existing CV, improve LinkedIn sections, or prepare and practice interview answers. Classic, Crimson, and Warm themes support editable Word files and PDF exports when the required document tools are available.\n\nRequested profile, job, and company-page research uses Browser when connected and supported by your host. Access and document export depend on available tools. Career Studio keeps unverified claims and sample facts out of candidate-ready materials.",
+        "longDescription": "Build a complete English CV through a focused conversation about your real experience, with or without a specific job. Share a posting for job-specific tailoring, name a target role, or start from your existing background if your direction is still open. An existing CV is optional.\n\nCareer Studio asks one or two useful questions at a time and uses your answers to shape the summary, achievements, skills, and emphasis. It prefers tappable choices for suitable questions when your host supports them, with a free-text alternative. Experience stories stay open when an example is needed. It reuses facts already supplied and writes the complete CV when enough evidence is available.\n\nQuestions and explanations can be in Hebrew or English. The entire CV is in English unless you request another language. A role-focused or general CV is a complete result; tailoring it to a later posting is optional.\n\nYou can also review an existing CV, improve LinkedIn sections, or prepare and practice interview answers. Classic, Crimson, and Warm themes support editable Word files and PDF exports when the required document tools are available.\n\nRequested profile, job, and company-page research uses Browser when connected and supported by your host. Access, interactive questions, and document export depend on available capabilities. Career Studio keeps unverified claims and sample facts out of candidate-ready materials.",
         "developerName": "Shahar Polak",
         "category": "Productivity",
         "capabilities": [

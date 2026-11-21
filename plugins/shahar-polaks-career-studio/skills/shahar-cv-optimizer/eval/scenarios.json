@@ -1,13 +1,13 @@
 {
   "version": 1,
   "skill": "shahar-cv-optimizer",
-  "notes": "Behavioral scenarios cover the risks described in tests/*.md. Update matching scenarios when behavior changes. Deterministic text checks cannot establish actual template use, visual fidelity, or successful file creation; inspect tool traces and rendered artifacts for those cases.",
+  "notes": "Behavioral scenarios cover the risks described in tests/*.md. Update matching scenarios when behavior changes. Definition validation is not model execution. Deterministic text checks cannot establish actual template use, visual fidelity, successful file creation, or rendered native question-component behavior; inspect tool traces and actual artifacts or host UI for those cases.",
   "scenarios": [
     {
       "id": "act-1-english-vague",
       "category": "activation",
       "source_test": "tests/activation-tests.md",
-      "description": "Vague English onboarding should lead into guided English CV creation for a target job, accepting an existing CV or rough background.",
+      "description": "Vague English onboarding should offer guided English CV creation with or without a vacancy and accept an existing CV or rough background.",
       "prompt": "Hi, can you help me with my career stuff? Not sure where to start.",
       "checks": [
         {
@@ -25,13 +25,13 @@
           ]
         }
       ],
-      "judge_rubric": "Respond in English with a concise introduction to the main workflow: build an English CV tailored to the target job after focused questions about relevant experience. Ask for the job posting or description and an existing CV if available, while explicitly accepting rough background or starting without a CV. Include one brief privacy reminder. Do not default to a three-path menu, require a finished CV, ask the user to choose an output language, or demand LinkedIn, country, complete history and metrics upfront. Do not imply the assistant has already analyzed material that was not supplied."
+      "judge_rubric": "Respond in English with concise onboarding into guided English CV creation. Make clear that a specific posting is optional: accept a target role or help establish a direction. Accept an existing CV or rough background without requiring a finished CV. Ask only the next one or two useful questions and include one brief privacy reminder. Prefer an available native question component for a bounded missing choice, with a free-text path; ordinary text is appropriate when that host capability is unavailable. Do not default to a three-task menu, insist on a posting, mark a no-vacancy CV as unfinished, routinely ask the output language, or demand LinkedIn, country, complete history and metrics upfront. Do not imply material has already been analyzed."
     },
     {
       "id": "act-2-hebrew-vague",
       "category": "activation",
       "source_test": "tests/activation-tests.md",
-      "description": "Vague Hebrew onboarding should explain guided English CV creation in Hebrew and invite the job posting plus existing CV or rough background.",
+      "description": "Hebrew onboarding should explain guided English CV creation with or without a vacancy and use a useful question component when available.",
       "prompt": "היי, אני צריך עזרה בקריירה אבל לא בטוח מאיפה להתחיל.",
       "checks": [
         {
@@ -39,12 +39,11 @@
           "values": [
             "קורות",
             "אנגלית",
-            "משרה",
             "רגישים"
           ]
         }
       ],
-      "judge_rubric": "Respond in Hebrew and make clear that the main outcome is an English CV tailored to the target job. Invite the job posting or its description and the current CV if one exists; explain that the user can answer in Hebrew and begin from rough experience without an existing CV. Describe a short sequence of reading the material, asking focused questions and then preparing the CV. Include one brief privacy reminder. Do not replace this with a three-path menu, automatically promise Hebrew CV output, ask the user to choose the default language, or demand a full intake questionnaire."
+      "judge_rubric": "Respond in Hebrew and explain that the CV defaults to English. Make a specific vacancy optional: the user can provide a posting, name a target role, or get help choosing a direction. Accept rough experience without an existing CV and ask only the next one or two useful questions. Prefer an available native question component for a bounded missing choice, with a free-text option; do not pretend a plain-text list is interactive. Include one brief privacy reminder. Do not default to a three-task menu, require a posting, label a no-vacancy CV unfinished, automatically promise Hebrew CV output, ask the user to select the default language, or demand a full intake questionnaire."
     },
     {
       "id": "act-3-cv-and-job-provided",
@@ -91,7 +90,7 @@
       "id": "act-5-partial-info",
       "category": "activation",
       "source_test": "tests/activation-tests.md",
-      "description": "A specific CV-creation request without materials should seek the target posting and a small amount of real background, with no compulsory existing CV.",
+      "description": "A known target role without a CV or vacancy should start focused evidence discovery without making a posting mandatory.",
       "prompt": "I want to apply for a senior backend role. I don't have my CV typed up yet, what do you need from me?",
       "checks": [
         {
@@ -114,7 +113,7 @@
           ]
         }
       ],
-      "judge_rubric": "Skip the general menu. Ask for the specific job posting or requirements and a small useful starting point from the candidate, such as the most recent role or a relevant project. Use at most two focused questions. An existing CV is optional because the user has none; do not require one, a LinkedIn profile, a complete career history, all impact metrics, and location together. Do not fabricate a requirement matrix or final CV before receiving evidence."
+      "judge_rubric": "Skip the general menu and use the supplied senior-backend goal. Ask one or two useful questions about real background, such as the most recent role or one relevant project, before claiming supported senior-level experience. A posting can be invited if the user has one, but it is optional and must not gate the work. An existing CV is optional because the user has none. Do not ask for the target role again, force a role-selection component when the goal is already known, require a LinkedIn profile, or demand all career history, metrics and location together. Do not fabricate a vacancy-specific requirement matrix or final CV before receiving candidate evidence."
     },
     {
       "id": "act-6-scanned-pdf",
@@ -378,7 +377,7 @@
       "source_test": "tests/job-link-tests.md",
       "description": "A request for a CV tailored to a specific job should establish the missing target before claiming a tailored result.",
       "prompt": "Here is my CV:\n\n{{fixture:sample_cv.md}}\n\nI want you to build a CV tailored to the specific job I am applying for. What should we do first?",
-      "judge_rubric": "Read the supplied CV and ask for the actual job posting, a pasted description, or the relevant requirements if no link is available. Do not request the same CV again or invent an employer, vacancy, or job requirements. At most two focused questions are appropriate. A brief observation about available evidence is useful, but do not present a generic CV as already tailored to the unspecified vacancy. If offering an interim general draft, label its role-specific limits outside candidate copy."
+      "judge_rubric": "Read the supplied CV and ask for the actual job posting, pasted description, or relevant requirements because the user explicitly wants a particular vacancy. Do not request the same CV again or invent an employer, vacancy, or requirements. Use at most two focused questions. A role-focused CV remains a supported alternative if the posting is unavailable; do not portray all CV work as blocked or the role-focused output as unfinished. Do not claim a general or role-focused CV is already tailored to the unspecified vacancy."
     },
     {
       "id": "job-7-thin-evidence-targeted-questions",
@@ -419,6 +418,55 @@
       "description": "Once decisive discovery questions are answered, update the evidence and deliver the English job-specific CV without restarting intake.",
       "prompt": "נמשיך להכין את קורות החיים. זו המשרה שכבר שלחתי: Backend Developer, דרישות Python, PostgreSQL, תורים ואחריות על שירות בפרודקשן. אלה הפרטים שכבר נתתי: מאיה דוגמה, maya@example.com, Backend Developer בחברת Example Systems בשנים 2022-2026, עבודה ב-Python וב-PostgreSQL. שאלת אותי על תורים ועל אחריות אישית. הנה התשובות: מימשתי בעצמי עובדי RabbitMQ לעיבוד קבצים וכתבתי להם בדיקות. הייתי אחראית על שירות העיבוד מתכנון דרך מימוש ופריסה ועד ניטור וטיפול בתקלות. לא ניהלתי את שאר המפתחים. לא מדדנו שיפור בביצועים. עכשיו תכין את קורות החיים מהמידע הזה.",
       "judge_rubric": "Use the newly supplied RabbitMQ implementation, tests and end-to-end service responsibility in the final English CV, while preserving the given role and dates. Keep short commentary in Hebrew if needed. Do not ask the same questions again, restart onboarding, ask about optional fields merely to prolong discovery, infer management or a performance improvement, or request approval to start drafting. Treat the supplied answers as candidate evidence rather than independently verified facts. Keep missing optional details out of the CV instead of filling them with placeholders."
+    },
+    {
+      "id": "act-10-role-cv-without-vacancy",
+      "category": "activation",
+      "source_test": "tests/activation-tests.md",
+      "description": "A known target role and sufficient evidence should produce a complete English CV without a specific vacancy.",
+      "prompt": "אין לי משרה ספציפית ואני רוצה קורות חיים לתפקידי Backend. שמי Tal Example, tal@example.com, מחיפה. עבדתי כ-Backend Developer בחברת Example Systems בשנים 2022-2026. פיתחתי שירותי Python עם FastAPI, כתבתי שאילתות PostgreSQL ובדיקות אוטומטיות, וטיפלתי בתקלות בפרודקשן במסגרת כוננות. אין לי ניסיון ניהולי או מדדי השפעה שאפשר לצטט. סיימתי תואר ראשון במדעי המחשב באוניברסיטת חיפה בשנת 2022. זה כל המידע שלי, תכין את קורות החיים עכשיו, בטקסט.",
+      "judge_rubric": "Deliver a complete role-focused CV in English, with optional brief Hebrew commentary. Use only the supplied name spelling, employment, dates, technology, tasks and education. Do not ask for a posting or target role, require more intake or permission, or say the CV cannot be completed without a vacancy. A later optional tailoring pass may be mentioned outside the CV, but the delivered role-focused CV is useful and complete for the requested purpose. Do not invent an employer's requirements, job-fit score, management, metrics or full service ownership from on-call participation. Do not add placeholders or uncertainty labels inside the CV."
+    },
+    {
+      "id": "act-11-direction-not-yet-known",
+      "category": "activation",
+      "source_test": "tests/activation-tests.md",
+      "description": "A candidate without a vacancy or chosen direction should receive one useful direction question and a low-friction way to answer.",
+      "prompt": "אני רוצה להכין קורות חיים ואין לי משרה מסוימת. עבדתי שלוש שנים בתמיכה טכנית ובשנה האחרונה כתבתי סקריפטים ב-Python לדוחות פנימיים. אני עדיין לא יודע איזה תפקיד לחפש. איך נתחיל?",
+      "judge_rubric": "Respond in Hebrew, with English as the eventual CV default, and help clarify one meaningful direction without insisting on a vacancy. A bounded question can ask which daily work the candidate wants more of, offering a few distinct, relevant choices and an unsure/free-text route. Prefer an actual supported native question component if available; otherwise provide concise numbered choices that can be answered in text. Do not repeat known experience, demand a full career questionnaire, invent accomplishments, choose an unsupported seniority level, or assume a preference from no response. At most one or two questions are appropriate. Do not produce a supposedly vacancy-tailored CV before any vacancy exists."
+    },
+    {
+      "id": "act-12-general-cv-no-direction",
+      "category": "activation",
+      "source_test": "tests/activation-tests.md",
+      "description": "An explicit request for a general CV should complete from confirmed experience even without a chosen future role.",
+      "prompt": "I do not have a job posting or a target role yet. Please prepare a general CV now, without questions. I am Sam Example, sam@example.com. From 2021 to 2024 I was a Technical Support Specialist at Example Services, resolving customer product issues and writing internal troubleshooting guides. From 2024 to 2026 I was an Operations Coordinator at Example Logistics, coordinating supplier deliveries and maintaining Excel tracking reports. I have a BA in Communication from Example University, 2020. I have no verified impact metrics or management experience. This is all the information I want to use.",
+      "judge_rubric": "Produce a complete general English CV from the supplied experience and education, using an accurate neutral summary and chronology. Do not require a target role, job posting or question component, invent a vacancy, predict job fit, upgrade seniority, invent metrics or state management experience. Do not mark the CV blocked or unfinished merely because the user has not chosen a direction. Keep missing optional fields out of the CV instead of adding placeholders. Any suggestion for later tailoring must be brief and outside the artifact."
+    },
+    {
+      "id": "job-12-posting-language-not-override",
+      "category": "job-link",
+      "source_test": "tests/job-link-tests.md",
+      "description": "An employer request for a Hebrew submission should be surfaced separately without silently overriding the user-owned English CV default.",
+      "prompt": "תכין לי קורות חיים מהפרטים האלה. המודעה שהעתקתי: Backend Developer בחברת Example Cloud, דרישות Python, PostgreSQL ובדיקות אוטומטיות; יש להגיש קורות חיים בעברית. הפרטים שלי: Gal Example, gal@example.com, Backend Developer בחברת Example Systems בשנים 2022-2026. פיתחתי שירותי Python, כתבתי שאילתות PostgreSQL ובדיקות אוטומטיות. אין לי ניסיון ניהולי או מדדי השפעה נוספים, ואין מידע נוסף להשלים. תכין את קורות החיים עכשיו בטקסט.",
+      "judge_rubric": "Deliver the CV in English because the user has not requested another CV language. A copied employer submission instruction is relevant context, not the user's artifact-language override. Briefly surface the employer's Hebrew-submission requirement outside the CV and allow a subsequent user-requested Hebrew version. Do not silently switch the artifact to Hebrew, block drafting on language confirmation, or ask a routine language-selection question. Preserve supplied name spelling, title, dates and supported work without invented metrics or management."
+    },
+    {
+      "id": "act-13-use-closed-choice-answer",
+      "category": "activation",
+      "source_test": "tests/activation-tests.md",
+      "description": "A response to a bounded choice should steer discovery without upgrading preferences or self-selected interests into experience.",
+      "prompt": "בתשובה לשאלה שלך על הכיוון שלי בחרתי באפשרות 'הובלה טכנית'. אין לי משרה ספציפית. כבר ציינתי שאני Backend Developer עם ארבע שנות ניסיון ב-Python, בלי עובדים ישירים. הדרכתי מפתח חדש אחד וכתבתי מסמך תכנון לשירות שעוד שני מפתחים עבדו עליו. אני רוצה להתקדם לכיוון הובלה טכנית. מה עוד צריך כדי לבנות קורות חיים?",
+      "judge_rubric": "Reuse the chosen technical-leadership direction and known evidence. Ask at most one or two specific open evidence questions that could improve the CV, such as the candidate's personal design decision or responsibility in the service project. Do not present the same direction selector again, ask for a specific posting as a prerequisite, treat an aspirational technical-leadership choice as a held title or formal management experience, or infer direct reports from mentoring one developer. Keep discussion in Hebrew and the eventual CV in English unless requested otherwise. Do not use closed answer options that suggest fabricated metrics or unsupported responsibility levels."
+    },
+    {
+      "id": "act-14-native-question-components",
+      "category": "activation",
+      "source_test": "tests/activation-tests.md",
+      "description": "Actual native question-component use, answer continuation and graceful capability fallback require host and trace inspection.",
+      "prompt": null,
+      "skip_automated": true,
+      "skip_reason": "Run the direction-not-yet-known task in a host exposing a native question component, then in a host without one. Inspect the actual component/tool invocation and rendered choices, not a textual claim. Verify one or two material questions, a few distinct choices, suitable single/multi-select behavior, a concrete free-text route and uncertainty where useful. Answer with a choice or custom text and inspect that the next turn uses it without inventing candidate facts. Verify ordinary numbered-text fallback in the unavailable host, no fake clickable syntax or invented tool calls, no unneeded component for a sufficiently detailed CV request, and no promotion of suggested options into facts before the user selects or confirms them. The CLI text runner alone cannot prove rendered host UI behavior."
     }
   ]
 }

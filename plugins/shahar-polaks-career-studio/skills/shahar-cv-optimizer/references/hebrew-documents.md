@@ -1,6 +1,6 @@
 # Hebrew and mixed-language documents
 
-Use this guidance when the user requests a Hebrew CV or another Hebrew document, or the supplied target explicitly requires Hebrew. A Hebrew conversation can still produce an English CV. Honor the requested artifact language separately from the language of coaching, and do not translate a finished document merely because feedback is in Hebrew.
+Use this guidance when the user requests a Hebrew CV or another Hebrew document. CVs default to English unless the user requests otherwise, even when the conversation, source CV, or posting is Hebrew. Mention a different employer submission-language requirement in companion notes without automatically changing the CV. Honor the requested artifact language separately from coaching, and do not translate a finished document merely because feedback is in Hebrew.
 
 ## Preserve the evidence while translating
 

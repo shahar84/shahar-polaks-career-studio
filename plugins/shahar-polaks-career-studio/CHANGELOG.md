@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 - 2026-11-21
+
+- Made CV creation without a specific vacancy a complete supported workflow. Use a target role when known, or build from confirmed background when the direction is still open. A posting can support optional tailoring later and is never required to finish the CV.
+- Added a preference for native question components when the host supports them and a bounded choice helps. Keep questions short, include a free-text alternative, reuse known answers, and leave experience stories open when examples are needed.
+- Kept the complete CV in English unless the user requests another language. Conversation language, source material, and a posting's submission-language request no longer change the artifact language automatically.
+- Aligned onboarding, discovery, product copy, and evaluation scenarios with the flexible workflow while retaining specific-job tailoring and existing exports.
+
 ## 0.10.0 - 2026-11-21
 
 - Made guided creation of an English CV for a specific vacancy the main workflow. A Hebrew conversation, source CV, or posting no longer leaves output-language choice implicit.

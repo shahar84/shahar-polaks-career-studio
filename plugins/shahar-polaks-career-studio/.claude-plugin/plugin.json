@@ -1,8 +1,8 @@
 {
   "name": "shahar-polaks-career-studio",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "displayName": "Shahar Polak Career Studio",
-  "description": "Build English CVs tailored to specific jobs through focused questions about your real experience. Discuss in Hebrew or English.",
+  "description": "Build English CVs through focused questions about your experience, with or without a specific job. Discuss in Hebrew or English.",
   "author": {
     "name": "Shahar Polak"
   },
@@ -36,6 +36,8 @@
     "mock-interview",
     "english-cv",
     "guided-cv",
-    "job-specific-cv"
+    "job-specific-cv",
+    "role-focused-cv",
+    "general-cv"
   ]
 }

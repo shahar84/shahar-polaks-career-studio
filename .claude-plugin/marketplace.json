@@ -3,13 +3,13 @@
   "owner": {
     "name": "Shahar Polak"
   },
-  "description": "AI career coaching for CVs, LinkedIn profiles and interviews, grounded in your real experience. Hebrew and English.",
+  "description": "English CVs with or without a specific job, LinkedIn profiles, and interview preparation grounded in your experience. Hebrew and English coaching.",
   "plugins": [
     {
       "name": "shahar-polaks-career-studio",
       "source": "./plugins/shahar-polaks-career-studio",
-      "description": "Build English CVs tailored to specific jobs through focused questions about your real experience. Discuss in Hebrew or English.",
-      "version": "0.10.0",
+      "description": "Build English CVs through focused questions about your experience, with or without a specific job. Discuss in Hebrew or English.",
+      "version": "0.11.0",
       "author": {
         "name": "Shahar Polak"
       },

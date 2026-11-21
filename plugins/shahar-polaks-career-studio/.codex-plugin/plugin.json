@@ -1,7 +1,7 @@
 {
   "name": "shahar-polaks-career-studio",
-  "version": "0.6.0",
-  "description": "Truthful, ATS-safe CV, LinkedIn, job-match, interview-pitch, and STAR-method support.",
+  "version": "0.11.0",
+  "description": "Build English CVs through focused questions about your experience, with or without a specific job. Discuss in Hebrew or English.",
   "homepage": "https://www.shaharpolak.com/",
   "repository": "https://github.com/shahar84/shahar-polaks-career-studio",
   "license": "LicenseRef-Shahar-Polak-Personal-Use-1.0",
@@ -9,11 +9,32 @@
     "career",
     "cv",
     "resume",
+    "resume-review",
+    "resume-builder",
+    "cv-template",
+    "job-match",
     "ats",
     "linkedin",
-    "interview",
+    "interview-preparation",
+    "interview-pitch",
+    "star-method",
+    "career-change",
     "hebrew",
-    "israel"
+    "english",
+    "israel",
+    "קורות חיים",
+    "הכנה לראיון",
+    "חיפוש עבודה",
+    "לינקדאין",
+    "docx",
+    "pdf",
+    "hebrew-cv",
+    "mock-interview",
+    "english-cv",
+    "guided-cv",
+    "job-specific-cv",
+    "role-focused-cv",
+    "general-cv"
   ],
   "author": {
     "name": "Shahar Polak",
@@ -22,8 +43,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Shahar Polak Career Studio",
-    "shortDescription": "CVs, LinkedIn and interviews",
-    "longDescription": "A public-beta bilingual workflow for evidence-based CV tailoring, LinkedIn optimization, job analysis, interview pitches, STAR answers, and interview preparation.",
+    "shortDescription": "AI CV & Interview Coach",
+    "longDescription": "Build a complete English CV through a focused conversation about your real experience, with or without a specific job. Share a posting for job-specific tailoring, name a target role, or start from your existing background if your direction is still open. An existing CV is optional.\n\nCareer Studio asks one or two useful questions at a time and uses your answers to shape the summary, achievements, skills, and emphasis. It prefers tappable choices for suitable questions when your host supports them, with a free-text alternative. Experience stories stay open when an example is needed. It reuses facts already supplied and writes the complete CV when enough evidence is available.\n\nQuestions and explanations can be in Hebrew or English. The entire CV is in English unless you request another language. A role-focused or general CV is a complete result; tailoring it to a later posting is optional.\n\nYou can also review an existing CV, improve LinkedIn sections, or prepare and practice interview answers. Classic, Crimson, and Warm themes support editable Word files and PDF exports when the required document tools are available.\n\nRequested profile, job, and company-page research uses Browser when connected and supported by your host. Access, interactive questions, and document export depend on available capabilities. Career Studio keeps unverified claims and sample facts out of candidate-ready materials.",
     "developerName": "Shahar Polak",
     "category": "Productivity",
     "capabilities": [
@@ -38,7 +59,14 @@
       "Analyze my CV against this job posting.",
       "Improve my LinkedIn profile for my target role."
     ],
-    "logo": "./assets/shahar-career-studio-logo.jpeg",
-    "composerIcon": "./assets/shahar-career-studio-logo.jpeg"
+    "logo": "./assets/career-studio-icon.png",
+    "composerIcon": "./assets/career-studio-icon.png",
+    "supportURL": "https://github.com/shahar84/shahar-polaks-career-studio/issues"
+  },
+  "apps": "./.app.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/career-studio-start/SKILL.md"
+    }
   }
 }

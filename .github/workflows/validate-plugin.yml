@@ -31,6 +31,9 @@ jobs:
       - name: Build and inspect the ChatGPT plugin archive
         run: python3 scripts/package_plugin.py
 
+      - name: Verify the public skills-only ZIP
+        run: python3 scripts/package_public.py
+
       - name: Validate evaluation suite definition
         run: python3 plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/eval/run_eval.py --list
 

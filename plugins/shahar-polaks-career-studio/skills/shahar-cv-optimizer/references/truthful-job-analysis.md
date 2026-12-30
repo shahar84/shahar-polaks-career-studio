@@ -27,3 +27,9 @@ For a fit review, show a compact matrix: material requirement, candidate evidenc
 Give a qualitative conclusion such as Strong match, Moderate match, Stretch role, or Limited alignment, with the evidence and uncertainty that support it. Do not invent ATS scores, fit percentages, hiring odds, or candidate rankings. An absent preferred technology is not automatically disqualifying, and technical synonyms are not interchangeable when depth matters. Use the [worked examples](worked-examples.md) for honest wording.
 
 For hiring-side reviews, assess role-relevant evidence, identify interview questions that resolve uncertainty, and avoid a definitive hiring decision from the CV alone. Do not infer age, family status, ethnicity, health, or other irrelevant personal characteristics.
+
+## Make the feedback actionable
+
+For a requested job-fit review, lead with the most consequential requirement and the candidate's strongest relevant fact. For up to three priority requirements, pair the evidence with a concrete action, such as moving a bullet higher, clarifying ownership or asking about a missing example. If the user asks for only the CV, keep this analysis internal.
+
+For example, a candidate says “Our team reduced onboarding from five days to three. I wrote the setup guide.” A defensible bullet is “Wrote the setup guide as part of a team that cut onboarding time from five days to three.” Do not claim sole ownership or attribute the entire improvement to the guide. If the candidate later retracts the measurement, remove it from every deliverable.

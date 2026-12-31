@@ -26,7 +26,7 @@ async def check(base, dest):
             assert tools[0].annotations.openWorldHint is False
             for i,(cv, theme, fmt) in enumerate([
                     (sample,"classic","both"),(sample,"warm","docx"),
-                    (sample,"crimson","pdf"),(hebrew,"classic","both"),
+                    (sample,"crimson","pdf"),(sample,"signal","both"),(hebrew,"classic","both"),
                     ({**sample,"sections":sample["sections"][1:]},"warm","both")]):
                 result = await session.call_tool("export_cv", {"cv":cv,"theme":theme,"format":fmt})
                 assert not result.isError, result.content

@@ -121,6 +121,10 @@ class RendererTests(unittest.TestCase):
                 self.assertEqual(size.get(f"{{{NS['w']}}}w"), "11906")
                 self.assertEqual(report["theme"], theme)
                 with zipfile.ZipFile(path) as archive:
+                    for family in (report["name_font"], report["body_font"]):
+                        for weight in renderer.FACES[family]:
+                            stem = renderer.font_file(family, weight).stem
+                            self.assertIn(f"word/fonts/{stem}.odttf", archive.namelist())
                     rels = archive.read("word/_rels/document.xml.rels").decode()
                     self.assertIn("mailto:taylor@example.com", rels)
         self.assertEqual(DATA, original)
@@ -195,11 +199,14 @@ class RendererTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for theme in renderer.THEMES:
                 docx, pdf = Path(tmp) / f"{theme}.docx", Path(tmp) / f"{theme}.pdf"
-                document, _ = renderer.build_document(DATA, theme)
+                document, report = renderer.build_document(DATA, theme)
                 document.save(docx)
                 renderer.export_pdf(docx, pdf)
                 with fitz.open(pdf) as rendered:
                     text = "\n".join(page.get_text() for page in rendered)
+                    names = [row[3] for row in rendered[0].get_fonts()]
+                    for family in (report["name_font"], report["body_font"]):
+                        self.assertTrue(any(family.replace(" ", "") in n for n in names), names)
                     self.assertIn("Taylor Fixture", text)
                     self.assertIn("2022 - Present", text)
                     self.assertIn("Maintained API documentation.", text)

@@ -104,7 +104,7 @@ class ExportResult(Model):
 @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False,
              openWorldHint=False, idempotentHint=False))
 async def export_cv(cv: CV, format: Literal["docx", "pdf", "both"],
-                    theme: Literal["classic", "crimson", "warm"] = "classic") -> ExportResult:
+                    theme: Literal["classic", "crimson", "warm", "signal"] = "classic") -> ExportResult:
     """Create downloadable CV files from final, user-approved text only. No translation,
     editing, storage account or email delivery. Anyone with a returned link can
     download for up to ten minutes. Include only requested contact information."""

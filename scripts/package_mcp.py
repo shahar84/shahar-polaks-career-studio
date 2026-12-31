@@ -11,8 +11,8 @@ import package_public as public
 
 ROOT = public.ROOT
 EXPORT = ROOT / "exporter"
-DOCS = "8e19710b96c33537dd711c0ff776bd5aa20f7cbe"
-VERSION = "0.13.0"
+DOCS = "70446d2395f4a6e093dfaf9499f2892bbb07825e"
+VERSION = "0.14.0"
 
 
 def manifest(demo=None):
@@ -26,9 +26,9 @@ def manifest(demo=None):
               privacyPolicyURL=base+"/PRIVACY.md", shortDescription="Word and PDF CV builder")
     ui["longDescription"] = ui["longDescription"].split("Word and PDF exports")[0] + (
         "Approve your final CV for hosted export and download a Word document, PDF or both "
-        "in Classic, Crimson or Warm. Anyone holding a download link can use it for up to ten minutes.")
+        "in Classic, Crimson, Warm or Signal. Anyone holding a download link can use it for up to ten minutes.")
     ui["defaultPrompt"] = ["Turn my approved CV into downloadable Word and PDF files.", *public.PROMPTS[1:]]
-    ext["publication"]["release_notes"] = "Adds hosted Word and PDF generation with expiring links and Hebrew layout."
+    ext["publication"]["release_notes"] = "Adds four embedded font pairings for Word and PDF, including Signal, plus David Libre and Alef for Hebrew."
     ext["publication"]["translations"]["he-IL"].update(
         subtitle="קורות חיים ב-Word וב-PDF",
         description="בנו קורות חיים בעברית או באנגלית והתכוננו לראיון. לאחר אישורכם יישלח הנוסח הסופי לשירות הייצוא ליצירת קובצי Word ו-PDF. כל מי שמחזיק בקישור יוכל להוריד את הקובץ למשך עד עשר דקות.")

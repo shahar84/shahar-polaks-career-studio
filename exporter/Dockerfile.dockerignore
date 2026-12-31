@@ -1,0 +1,11 @@
+*
+!exporter/
+!exporter/requirements.txt
+!exporter/__init__.py
+!exporter/server.py
+!plugins/
+!plugins/shahar-polaks-career-studio/
+!plugins/shahar-polaks-career-studio/skills/
+!plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/
+!plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/scripts/
+!plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/scripts/render_cv.py

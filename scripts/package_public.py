@@ -7,7 +7,7 @@ import zipfile
 from package_plugin import PLUGIN, ROOT, included, validate_repository
 
 PUBLIC = ROOT / "public"
-VERSION = "0.12.0"
+VERSION = "0.15.0"
 DOCS = "fdaa275a924d3280bb156c9d1ca2ad58f2c0b5a3"
 PROMPTS = [
     "Help me build an English CV from scratch. I don't have a job posting yet.",
@@ -56,7 +56,7 @@ def listing():
     }
     ext["publication"] = {
         "countries": [],
-        "release_notes": "Adds prioritized job-fit feedback, consistent corrections across career materials and a dark icon. Research uses available host tools.",
+        "release_notes": "Standalone edition with four CV layouts, embedded fonts, a Hebrew preview, and local Word and PDF generation where supported.",
         "translations": {"he-IL": {
             "subtitle": "בניית קורות חיים והכנה לראיון",
             "description": "אפשר להתחיל עם ניסיון תעסוקתי, קורות חיים או מודעת דרושים. השיחה מתנהלת בעברית או באנגלית, וקורות החיים נכתבים באנגלית כברירת מחדל. אפשר לבקש גרסה בעברית, לשפר את פרופיל הלינקדאין ולתרגל תשובות לראיון. מחקר וייצוא קבצים תלויים בכלים הזמינים בשיחה.",
@@ -79,6 +79,11 @@ def verify(path, files):
         ext = manifest["extensions"]["com.openai"]
         if "apps" in manifest or "apps" in ext or manifest != listing():
             raise ValueError("Unexpected bindings or listing metadata")
+        if "mcpServers" in manifest or "mcpServers" in ext or "mcp.json" in names:
+            raise ValueError("The standalone ZIP cannot require an MCP server")
+        guide = "skills/shahar-cv-optimizer/assets/cv-design-examples/type-guide.pdf"
+        if not archive.read(guide).startswith(b"%PDF-"):
+            raise ValueError("Missing layout guide")
         ui = ext["interface"]
         for key, limit in [("displayName", 30), ("shortDescription", 30),
                            ("longDescription", 4000), ("developerName", 80)]:

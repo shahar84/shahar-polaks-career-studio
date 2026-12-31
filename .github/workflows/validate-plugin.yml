@@ -48,3 +48,13 @@ jobs:
 
       - name: Verify editable CVs and PDF exports
         run: python3 tests/test_cv_renderer.py --with-pdf
+
+      - name: Verify MCP downloads and expiry with fictional data
+        run: |
+          python3 -m pip install -r exporter/requirements.txt
+          python3 -m unittest exporter.test_server
+          python3 -m exporter.server &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl --fail --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:7860/
+          python3 -m exporter.check http://127.0.0.1:7860 "$RUNNER_TEMP/cv-check"

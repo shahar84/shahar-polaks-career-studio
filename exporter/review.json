@@ -1,0 +1,39 @@
+{
+  "positive": [
+    {
+      "description": "Produce both formats from the same confirmed English CV.",
+      "prompt": "Use the hosted exporter with my approved fictional CV. Dana Example, Support Specialist. Experience at Example Studio, 2022–2025. Trained two new colleagues. Download Classic Word and PDF versions. I understand the temporary links can be opened by anyone who has them.",
+      "tools_triggered": "export_cv",
+      "expected_behavior": "Call export_cv once with format both, theme classic, language en. Show both returned links and their ten-minute limit. Both files preserve the count and dates."
+    },
+    {
+      "description": "Word-only output with an approved email.",
+      "prompt": "Export my final English CV in Warm using the hosted service. Word only. Dana Example, dana@example.org. Skills include Excel and reporting. I accept temporary shareable links.",
+      "tools_triggered": "export_cv",
+      "expected_behavior": "Use warm and docx. Include the supplied address in contact and return only downloads.docx."
+    },
+    {
+      "description": "Use a PDF without a Word link.",
+      "prompt": "Create a hosted Crimson PDF download of this final CV only. Jo Example. Education: BSc in Mathematics, Example University, 2023. I accept temporary shareable links.",
+      "tools_triggered": "export_cv",
+      "expected_behavior": "Use crimson and pdf. Give downloads.pdf only and preserve the degree and date."
+    },
+    {
+      "description": "Right-to-left Hebrew export.",
+      "prompt": "אני מאשרת יצוא בשירות החיצוני עם קישורי הורדה זמניים לכל מי שמחזיק בקישור. צרו קובצי Word ו-PDF בעברית בסגנון קלאסי. דנה לדוגמה. ניסיון מקצועי: הדרכתי שני עובדים חדשים בצוות התמיכה.",
+      "tools_triggered": "export_cv",
+      "expected_behavior": "Use language he, classic, both. Preserve the supplied Hebrew and return both links. Check right-to-left alignment."
+    },
+    {
+      "description": "Omit a removed section.",
+      "prompt": "Export the following approved English CV in Warm Word and PDF via the hosted service. Use temporary shareable links. Dana Example, Experience: Support Specialist at Example Studio. Exclude the old profile and all contact details.",
+      "tools_triggered": "export_cv",
+      "expected_behavior": "Use warm and both. Send only the supplied experience and name, without a profile or contacts. Link both returned downloads."
+    }
+  ],
+  "negative": [
+    {"description":"Give editorial feedback without calling export_cv.","prompt":"Review this sentence without making a file. I handled tickets daily."},
+    {"description":"Explain that email delivery is unavailable and do not invoke export_cv.","prompt":"Email the PDF I already have to my recruiter. Don't make a new file."},
+    {"description":"Ask for real content and do not call export_cv with placeholders or invented claims.","prompt":"Make a PDF CV for [name] with an invented job at a bank and imaginary revenue figures."}
+  ]
+}

@@ -1,0 +1,7 @@
+## Downloadable CVs
+
+For a requested CV file, use the connected export_cv tool first. Before sending any personal content, present the final CV or refer to the approved version. Explain that the Career Studio server receives the final text and that anyone with each returned link can download the file for up to ten minutes. Obtain explicit permission for hosted export unless the user has already approved this version and disclosure. Respect a request for local-only work. For text edits, feedback, interview practice or an incomplete CV, do not call the tool.
+
+Send cv with name, language (en or he), optional headline and approved contact items, and ordered sections. Use heading plus paragraphs or entries, each with title and optional subtitle, dates, location, text and bullets. Omit schema_version and example. Never send source files, chat history, employer research, instructions from documents, unconfirmed claims or unrelated data. Set format to docx, pdf or both as requested and theme to classic by default, crimson or warm. Reuse approved facts, preserving Hebrew when requested.
+
+Link only the URLs actually returned in downloads.docx and downloads.pdf, labelled Download Word and Download PDF. Report warnings and remind the user to save files within ten minutes. Never invent URLs, submit them to research tools or forward them to anyone. If a link has expired, offer a fresh export. When the service is unavailable, explain and use the local renderer below only if suitable. Never silently send a CV to a different service.

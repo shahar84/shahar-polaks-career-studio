@@ -6,9 +6,9 @@ Use the user's requested LinkedIn profile, job posting, company page, or relevan
 
 - Honor an explicit request to use the browser, a named browser, or inspect visible page state. For ordinary public information lookups about a profile, employer, or job, use available web search or a suitable service connector. A supplied URL alone does not require browser control. For other operations, discover a purpose-built connector or API before falling back to Browser under the host's rules.
 - Read and follow the current Browser skill and the host's browser instructions. Use its supported tools; do not introduce a separate automation server, direct browser protocols, cookie extraction, or credential handling.
-- Inspect the current host's available capabilities rather than assuming every host or mode can navigate, click, type, or take screenshots. If the task needs an unavailable capability, use the supported handoff or explain the specific limitation. Do not promise browser control merely because this dependency is declared.
+- Inspect the current host's available capabilities rather than assuming every host or mode can navigate, click, type, or take screenshots. If the task needs an unavailable capability, use the supported handoff or explain the specific limitation. Use pasted text when no research tool is available.
 - Check available browser context before asking for a URL the user has already opened or provided. Choose only relevant tabs. Resolve ambiguity about the profile, account, or device before proceeding.
-- A declared dependency or installed Browser plugin does not establish a connected browser or a signed-in account. If the required capability is unavailable, state the specific limitation and continue with supplied documents or pasted text where useful.
+- An installed Browser plugin does not establish a connected browser or a signed-in account. If the required capability is unavailable, state the specific limitation and continue with supplied documents or pasted text where useful.
 
 ## Review LinkedIn profiles
 

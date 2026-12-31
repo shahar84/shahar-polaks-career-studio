@@ -99,7 +99,7 @@ Career Studio is designed to flag details that need confirmation and keep them o
 - **Flexible CV creation:** build a complete CV for a vacancy, a target role, or your existing background; use choice components for useful questions when supported.
 - **Role-specific analysis:** evidence inventory, job-match review, career narrative, and practical next steps.
 - **Reusable templates:** [CV content and layout guides](plugins/shahar-polaks-career-studio/skills/shahar-cv-optimizer/templates/template-index.md), LinkedIn profile sections, application strategy, and interview preparation. The workflow selects and reads the relevant template before creating the requested material.
-- **Editable CV files:** a shared renderer creates Classic, Crimson, and Warm DOCX files from supported candidate content, with PDF conversion when LibreOffice is available. Classic is the default; you can request another style directly. The assistant identifies the template it used outside your CV and checks the finished pages. The reference PDFs remain visual examples, never candidate evidence.
+- **Editable CV files:** a shared renderer creates Classic, Crimson, Warm and Signal DOCX files from supported candidate content, with PDF conversion when LibreOffice is available. Classic is the default; you can request another style directly. The assistant identifies the template it used outside your CV and checks the finished pages. The reference PDFs remain visual examples, never candidate evidence.
 - **Hebrew documents:** native right-to-left layout when requested, with mixed Hebrew/English contact details, dates, and technology names checked in the final output.
 - **Interview practice:** role-specific preparation, evidence-based stories, questions for the employer, and mock interviews one question at a time.
 - **Browser guidance:** requested LinkedIn profiles, job pages, and company research, with source and access limitations made explicit.
@@ -120,18 +120,20 @@ The assistant prepares the content and runs the [document export workflow](plugi
 
 ## Set up in ChatGPT
 
-From a local copy of this repository, build the package:
+For a private copy, attach the standalone ZIP to a ChatGPT Work conversation with [Plugin Creator](https://chatgpt.com/plugins/plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e?open_in_app) and send the following request.
+
+> Use Plugin Creator to inspect the attached Career Studio ZIP. Create a private plugin from it, or ask before updating an existing copy. Keep all three skills, templates, fonts and the renderer together. Return the plugin link.
+
+Open the returned link and choose Install or Enable if prompted. Availability depends on your account and workspace settings. Leave your CV out of the setup conversation. Start a new conversation with Career Studio once installed.
+
+### Build the standalone ZIP
 
 ```bash
 python3 -m pip install -r scripts/requirements-validation.txt
-python3 scripts/package_plugin.py
+python3 scripts/package_public.py
 ```
 
-The builder writes `dist/shahar-polaks-career-studio-<version>.zip`. Give that archive to ChatGPT's Plugin Creator and ask it to create your private Career Studio plugin. Open the returned plugin link, enable it if prompted, and start with one of the tasks above.
-
-The package does not require a separate author-operated server or API key. It declares Browser as a dependency. Access to Plugin Creator, Browser, and document tools depends on your host and account. Pasted text also works when a page or document cannot be read.
-
-Repository updates do not automatically update an installed ChatGPT plugin. Rebuild the archive and ask Plugin Creator to update your existing plugin, preserving its identity.
+Use `dist/career-studio-public-0.15.0.zip`. This build includes the four themes, Hebrew layout, reference PDFs and local rendering code. It needs no MCP server, connected app or publisher-hosted service. File output depends on the document tools in the chat. The older private installer and experimental hosted exporter are separate from this distribution.
 
 ### Browser-assisted reviews
 

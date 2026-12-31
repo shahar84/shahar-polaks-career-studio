@@ -87,7 +87,7 @@ def verify(path, files):
         for key in ("logo", "composerIcon", "logoDark", "composerIconDark"):
             data = archive.read(ui[key].removeprefix("./"))
             w, h = struct.unpack(">II", data[16:24])
-            if data[:8] != b"\x89PNG\r\n\x1a\n" or w != h or w < 256 or len(data) > 5*1024**2:
+            if data[:8] != b"\x89PNG\r\n\x1a\n" or w != h or not 256 <= w <= 1024 or len(data) > 1024**2:
                 raise ValueError(key)
         archive.getinfo(ext["onboardingSkill"].removeprefix("./"))
         if len([n for n in names if n.endswith("/SKILL.md")]) != 3:
@@ -102,7 +102,7 @@ def main():
              for p in (PLUGIN / "skills").rglob("*") if included(p)}
     files["plugin.json"] = json.dumps(listing(), indent=2, ensure_ascii=False).encode()
     files["LICENSE"] = (PLUGIN / "LICENSE").read_bytes()
-    files["assets/career-studio-icon.png"] = (PLUGIN / "assets/career-studio-icon.png").read_bytes()
+    files["assets/career-studio-icon.png"] = (PUBLIC / "icon-light.png").read_bytes()
     files["assets/icon-dark.png"] = (PUBLIC / "icon-dark.png").read_bytes()
     for name in ("README.md", "PRIVACY.md", "SUPPORT.md"):
         files[name] = (PUBLIC / name).read_bytes()

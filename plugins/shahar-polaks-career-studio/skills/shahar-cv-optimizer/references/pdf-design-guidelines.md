@@ -1,10 +1,10 @@
 # PDF and document design guidelines
 
-Use the [template index](../templates/template-index.md) to select the content structure and visual theme. Classic is the default. Honor an explicit Crimson or Warm choice without requiring a prior Classic document or approval.
+Use the [template index](../templates/template-index.md) to select the content structure and visual theme. Classic is the default. Honor an explicit Crimson, Warm or Signal choice without requiring a prior Classic document or approval.
 
 ## Use the actual reference
 
-Read the selected style specification and inspect both pages of its linked PDF before reproducing that design. Use the host's PDF skill or tools to render and view pages; text extraction alone does not establish visual fidelity. The reference PDFs contain fictional sample facts. Copy only visual structure, never names, employers, dates, technologies, claims, metrics, or contact details.
+Read the selected style specification and inspect the corresponding page of the linked type guide before reproducing that design. Use the host's PDF skill or tools to render and view pages; text extraction alone does not establish visual fidelity. The reference PDFs contain fictional sample facts. Copy only visual structure, never names, employers, dates, technologies, claims, metrics, or contact details.
 
 If the PDF cannot be accessed or rendered, proceed from its written specification and tell the user outside the CV that the visual reference could not be checked. Do not claim an exact reproduction. If a requested font is unavailable, use a readable installed substitute and disclose a material visual difference when relevant. Do not claim a font is embedded or licensed without checking.
 
